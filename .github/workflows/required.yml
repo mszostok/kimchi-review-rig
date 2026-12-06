@@ -7,3 +7,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: sleep "$(cat SLEEP 2>/dev/null || echo 45)"
       - run: test ! -f FAIL
+  late-check:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sleep 30
