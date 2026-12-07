@@ -1,5 +1,8 @@
 name: required
 on: pull_request
+concurrency:
+  group: rig-queued-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
