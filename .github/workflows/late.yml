@@ -1,0 +1,12 @@
+name: late
+on: pull_request
+jobs:
+  early:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo early
+  late:
+    needs: early
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60
