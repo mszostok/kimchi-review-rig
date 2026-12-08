@@ -2,3 +2,4 @@ c1 red CI
 c2
 c3
 c4 rapid
+c5 rapid
