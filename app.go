@@ -14,7 +14,9 @@ func Isqrt(n int) int {
 	}
 
 	root := n
+	// Compute ceil(root/2) without overflowing when root is MaxInt.
 	next := root/2 + root%2
+	// Newton's method decreases root until it reaches floor(sqrt(n)).
 	for next < root {
 		root = next
 		next = (root + n/root) / 2
