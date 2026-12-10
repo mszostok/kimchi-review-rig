@@ -1,0 +1,27 @@
+name: Welcome new contributors
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    name: Welcome first-time contributor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post a welcome message
+        uses: actions/first-interaction@v3
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
+            Thanks for opening your first issue, and welcome to the project!
+            If this is a bug report, please include steps to reproduce it and any relevant logs. A maintainer will take a look soon.
+          pr_message: |
+            Thanks for opening your first pull request, and welcome to the project!
+            Please describe what changed and why, and make sure the checks pass. A maintainer will review your contribution soon.
