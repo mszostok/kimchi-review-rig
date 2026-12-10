@@ -1,7 +1,7 @@
 package app
 
 import (
-	"math"
+	"math/big"
 	"testing"
 )
 
@@ -25,7 +25,7 @@ func TestIsqrt(t *testing.T) {
 		{name: "sixteen", n: 16, want: 4},
 		{name: "twenty four", n: 24, want: 4},
 		{name: "twenty five", n: 25, want: 5},
-		{name: "maximum int", n: maxInt, want: int(math.Sqrt(float64(maxInt)))},
+		{name: "maximum int", n: maxInt, want: int(new(big.Int).Sqrt(big.NewInt(int64(maxInt))).Int64())},
 	}
 
 	for _, tt := range tests {

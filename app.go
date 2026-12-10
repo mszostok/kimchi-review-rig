@@ -9,10 +9,6 @@ func Isqrt(n int) int {
 	if n <= 0 {
 		return 0
 	}
-	if n == 1 {
-		return 1
-	}
-
 	root := n
 	next := root/2 + root%2
 	for next < root {
