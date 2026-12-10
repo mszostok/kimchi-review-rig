@@ -1,6 +1,18 @@
 package main
 
-import "testing"
+import (
+	"errors"
+	"testing"
+
+	app "github.com/mszostok/kimchi-review-rig"
+)
+
+func TestRunDivideByZero(t *testing.T) {
+	_, err := run([]string{"div", "7", "0"})
+	if !errors.Is(err, app.ErrDivisionByZero) {
+		t.Fatalf("got error %v, want %v", err, app.ErrDivisionByZero)
+	}
+}
 
 func TestParseArgs(t *testing.T) {
 	tests := []struct {

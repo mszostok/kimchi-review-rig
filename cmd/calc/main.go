@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -55,6 +56,9 @@ func run(args []string) (int, error) {
 func main() {
 	result, err := run(os.Args[1:])
 	if err != nil {
+		if errors.Is(err, app.ErrDivisionByZero) {
+			err = app.ErrDivisionByZero
+		}
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(2)
 	}
